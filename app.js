@@ -986,26 +986,7 @@ function initScrollChoreography() {
       });
     });
 
-    // B. 02 LASA Pink Marble Vinyl Scrubbed Scroll Spin (isolated on outer .turntable-scroll-spin so Play/Pause never conflicts!)
-    const vinylScrollEl = document.getElementById('turntableScrollSpin');
-    if (vinylScrollEl) {
-      gsap.fromTo(
-        vinylScrollEl,
-        { rotation: -55 },
-        {
-          rotation: 195,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#chapter-lasa',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1
-          }
-        }
-      );
-    }
-
-    // C. Restrained Multi-Layer Vertical Micro-Parallax Across 3 Album Chapters (20px-32px, zero horizontal overlap!)
+    // B. Restrained Multi-Layer Vertical Micro-Parallax Across 3 Album Chapters (20px-32px, zero horizontal overlap!)
     const chapterSpecs = [
       { section: '#chapter-hehn', media: '#chapter-hehn .torn-frame', body: '#chapter-hehn .editorial-split__body' },
       { section: '#chapter-lasa', media: '#chapter-lasa .lasa-turntable-wrap', body: '#chapter-lasa .editorial-split__body' },
