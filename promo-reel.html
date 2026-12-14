@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUJII KAZE — 5s Promo Reel (Designed by ALIN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --riso-red: #FA3B17;
+      --riso-cream: #FAF3E0;
+      --riso-ink: #0F0F0E;
+      --riso-ink-soft: #2A2926;
+      --riso-cobalt: #1442D6;
+      --line-light: rgba(250, 243, 224, 0.34);
+      --line-dark: rgba(15, 15, 14, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141312;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed 16:9 1920x1080 Cinema Stage (auto-scales cleanly when opened in normal browser) */
+    .stage-viewport {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      background: var(--riso-red);
+      color: var(--riso-cream);
+      transform-origin: center center;
+    }
+
+    /* Risograph Print Grain Overlay */
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.085;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    /* ========================================================================
+       ACT 1 & 2: VERMILION RISOGRAPH FOOTER SCENE
+       ======================================================================== */
+    .scene-footer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: var(--riso-red);
+      padding: 96px 116px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .scene-footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(255, 134, 78, 0.24) 0%, transparent 56%),
+        radial-gradient(circle at 12% 90%, rgba(15, 15, 14, 0.14) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    /* Giant Kinetic Typography Stage (LOVE ALL. / SERVE ALL. <-> 藤井 風 / ふじい かぜ) */
+    .giant-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      align-items: center;
+      min-height: 460px;
+    }
+
+    .giant-block {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .giant-en {
+      font-family: 'Anton', 'Impact', sans-serif;
+      font-size: 212px;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--riso-cream);
+    }
+
+    .giant-jp {
+      font-family: 'Noto Sans SC', 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-weight: 900;
+      font-size: 192px;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      color: var(--riso-cream);
+    }
+
+    .giant-kana {
+      display: block;
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      margin-top: 16px;
+      opacity: 0.92;
+    }
+
+    .k-line {
+      display: block;
+      will-change: transform, opacity, filter;
+    }
+
+    /* Hairline Divider */
+    .footer-rule {
+      position: relative;
+      z-index: 2;
+      height: 1.5px;
+      width: 100%;
+      background: var(--line-light);
+      transform-origin: left center;
+    }
+
+    /* 3-Column Footer Grid (Exact Match to Site Footer with 01-05 Chapters) */
+    .footer-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.18fr 1.05fr 0.85fr;
+      gap: 64px;
+      align-items: end;
+      padding-top: 38px;
+    }
+
+    .footer-sig-img {
+      height: 76px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(0.95) sepia(0.14) saturate(0.4);
+      margin-bottom: 18px;
+    }
+
+    .footer-quote {
+      font-size: 21px;
+      line-height: 1.65;
+      max-width: 520px;
+      opacity: 0.94;
+      font-weight: 400;
+    }
+
+    .chapters-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      opacity: 0.76;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .chapters-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .chapters-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.82;
+      transform-origin: left center;
+    }
+
+    .chapters-list li.is-lit {
+      opacity: 1;
+      transform: translateX(8px);
+    }
+
+    .chapters-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px;
+      opacity: 0.85;
+    }
+
+    .footer-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+      text-align: left;
+    }
+
+    /* Subtle cream edge peeking at very bottom during Act 1-2 (mirrors the exact reference screenshot!) */
+    .bottom-cream-peek {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24px;
+      background: var(--riso-cream);
+      border-top: 3px solid var(--riso-ink);
+      z-index: 15;
+    }
+
+    /* ========================================================================
+       ACT 3: CREAM PAPER WIPE-UP + DESIGNED BY ALIN SIGNATURE OUTRO
+       ======================================================================== */
+    .scene-outro {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: var(--riso-cream);
+      color: var(--riso-ink);
+      border-top: 3px solid var(--riso-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(100%);
+      will-change: transform;
+    }
+
+    .outro-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .alin-kicker {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--riso-ink);
+      margin-bottom: 10px;
+      opacity: 0;
+    }
+
+    .alin-script-wrap {
+      position: relative;
+      display: inline-block;
+      transform: rotate(-4.2deg);
+    }
+
+    .alin-word {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 196px;
+      line-height: 0.88;
+      color: var(--riso-ink);
+      padding: 0 22px;
+      -webkit-text-stroke: 0.8px var(--riso-ink);
+      -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 44%, transparent 56%, transparent 100%);
+      mask-image: linear-gradient(100deg, #000 0%, #000 44%, transparent 56%, transparent 100%);
+      -webkit-mask-size: 260% 100%;
+      mask-size: 260% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: 100% 0%;
+      mask-position: 100% 0%;
+    }
+
+    .alin-star {
+      position: absolute;
+      width: 64px;
+      height: 56px;
+      top: 18px;
+      left: 58%;
+      color: var(--riso-cobalt);
+      transform-origin: center center;
+      opacity: 0;
+      transform: scale(0) rotate(-35deg);
+    }
+
+    .alin-underline {
+      display: block;
+      width: 84%;
+      height: 36px;
+      margin: -10px auto 0;
+      color: var(--riso-ink);
+      overflow: visible;
+    }
+
+    .alin-underline path {
+      stroke-dasharray: 145;
+      stroke-dashoffset: 145;
+    }
+
+    .outro-divider {
+      width: 480px;
+      height: 1.5px;
+      background: var(--line-dark);
+      margin: 44px 0 24px;
+      transform: scaleX(0);
+    }
+
+    .outro-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', 'Noto Sans SC', monospace;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      color: var(--riso-ink-soft);
+      opacity: 0;
+    }
+
+    .outro-caption svg {
+      color: var(--riso-cobalt);
+      width: 22px;
+      height: 20px;
+    }
+
+    .sound-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 15, 14, 0.22);
+      background: rgba(250, 243, 224, 0.9);
+      color: var(--riso-ink);
+      font-family: 'Space Mono', 'Noto Sans SC', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .sound-btn:hover {
+      background: var(--riso-ink);
+      color: var(--riso-cream);
+      transform: translateY(-2px);
+    }
+    .sound-btn.is-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-viewport" id="stageViewport">
+    <div class="grain"></div>
+
+    <!-- ACT 1 & 2: VERMILION RISOGRAPH FOOTER -->
+    <section class="scene-footer" id="sceneFooter">
+      <div class="giant-stage">
+        <div class="giant-block giant-en">
+          <span class="k-line" id="enLine1">LOVE ALL.</span>
+          <span class="k-line" id="enLine2">SERVE ALL.</span>
+        </div>
+        <div class="giant-block giant-jp">
+          <span class="k-line" id="jpLine1">藤井 風</span>
+          <span class="k-line giant-kana" id="jpLine2">ふじい かぜ</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-rule" id="footerRule"></div>
+        <div class="footer-grid">
+          <div id="colLeft">
+            <img src="assets/signature.png" alt="Fujii Kaze" class="footer-sig-img" />
+            <p class="footer-quote">
+              Help Ever, Hurt Never · Love All, Serve All · Prema — 致敬藤井风自由、松弛且充满爱的音乐世界。
+            </p>
+          </div>
+
+          <div id="colMid">
+            <span class="chapters-kicker">CHAPTERS</span>
+            <ul class="chapters-list" id="chaptersList">
+              <li><span class="chapters-num">01</span><span>成长背景 · 冈山里庄町</span></li>
+              <li><span class="chapters-num">02</span><span>HELP EVER HURT NEVER</span></li>
+              <li><span class="chapters-num">03</span><span>LOVE ALL SERVE ALL</span></li>
+              <li><span class="chapters-num">04</span><span>Prema &amp; Pre: Prema</span></li>
+              <li><span class="chapters-num">05</span><span>演艺历程（2009–2026）</span></li>
+            </ul>
+          </div>
+
+          <div class="footer-meta" id="colRight">
+            FUJII KAZE EDITORIAL ARCHIVE<br />
+            RISOGRAPH PRINT EDITION · 23 COVERS<br />
+            HELP EVER · LOVE ALL · PREMA
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-cream-peek" id="bottomPeek"></div>
+
+    <!-- ACT 3: DESIGNED BY ALIN SIGNATURE OUTRO -->
+    <section class="scene-outro" id="sceneOutro">
+      <div class="outro-lockup">
+        <span class="alin-kicker" id="alinKicker">DESIGNED BY</span>
+        <div class="alin-script-wrap">
+          <span class="alin-word" id="alinWord">Al&#305;n</span>
+          <svg class="alin-star" id="alinStar" viewBox="0 0 28 24" fill="none">
+            <path d="M11 2 C11.8 8.2, 13.8 10.2, 20 11 C13.8 11.8, 11.8 13.8, 11 20 C10.2 13.8, 8.2 11.8, 2 11 C8.2 10.2, 10.2 8.2, 11 2 Z" fill="currentColor" />
+            <circle cx="22.5" cy="5.5" r="2" fill="currentColor" />
+          </svg>
+          <svg class="alin-underline" viewBox="0 0 140 22" fill="none">
+            <path id="alinUnderlinePath" d="M8 16 C 44 6, 94 4, 132 8" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="outro-divider" id="outroDivider"></div>
+
+        <div class="outro-caption" id="outroCaption">
+          <svg viewBox="0 0 28 24" fill="none">
+            <path d="M11 2 C11.8 8.2, 13.8 10.2, 20 11 C13.8 11.8, 11.8 13.8, 11 20 C10.2 13.8, 8.2 11.8, 2 11 C8.2 10.2, 10.2 8.2, 11 2 Z" fill="currentColor" />
+            <circle cx="22.5" cy="5.5" r="2" fill="currentColor" />
+          </svg>
+          <span>DESIGNED BY ALIN · FUJII KAZE FAN ARCHIVE</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <button type="button" class="sound-btn" id="soundBtn">♪ 有声重播</button>
+  <audio id="promoAudio" src="assets/promo-bgm.mp3" preload="auto"></audio>
+
+  <script>
+    const DURATION = 5.4; // seconds
+
+    // Fit 1920x1080 nicely into any browser window during interactive preview
+    function fitViewport() {
+      const vp = document.getElementById('stageViewport');
+      const sx = window.innerWidth / 1920;
+      const sy = window.innerHeight / 1080;
+      const s = Math.min(sx, sy);
+      vp.style.transform = Math.abs(s - 1) < 0.002 ? 'none' : `scale(${s})`;
+    }
+    window.addEventListener('resize', fitViewport);
+    fitViewport();
+
+    // Easing helpers
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const norm = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutBack = (x) => {
+      const c1 = 1.9, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    const els = {
+      en1: document.getElementById('enLine1'),
+      en2: document.getElementById('enLine2'),
+      jp1: document.getElementById('jpLine1'),
+      jp2: document.getElementById('jpLine2'),
+      rule: document.getElementById('footerRule'),
+      colLeft: document.getElementById('colLeft'),
+      colMid: document.getElementById('colMid'),
+      colRight: document.getElementById('colRight'),
+      chapters: Array.from(document.querySelectorAll('#chaptersList li')),
+      sceneFooter: document.getElementById('sceneFooter'),
+      bottomPeek: document.getElementById('bottomPeek'),
+      sceneOutro: document.getElementById('sceneOutro'),
+      alinKicker: document.getElementById('alinKicker'),
+      alinWord: document.getElementById('alinWord'),
+      alinStar: document.getElementById('alinStar'),
+      alinUnderline: document.getElementById('alinUnderlinePath'),
+      outroDivider: document.getElementById('outroDivider'),
+      outroCaption: document.getElementById('outroCaption')
+    };
+
+    function applyKineticLine(el, t, inStart, inEnd, outStart, outEnd) {
+      let opacity = 0;
+      let tx = -46;
+      let blur = 6;
+      if (t < inStart) {
+        opacity = 0;
+        tx = -46;
+        blur = 6;
+      } else if (t <= inEnd) {
+        const p = easeOutExpo(norm(t, inStart, inEnd));
+        opacity = p;
+        tx = -46 * (1 - p);
+        blur = 6 * (1 - p);
+      } else if (t < outStart) {
+        opacity = 1;
+        tx = 0;
+        blur = 0;
+      } else if (t <= outEnd) {
+        const p = easeInOutCubic(norm(t, outStart, outEnd));
+        opacity = 1 - p;
+        tx = 88 * p;
+        blur = 6 * p;
+      } else {
+        opacity = 0;
+        tx = 88;
+        blur = 6;
+      }
+      el.style.opacity = opacity.toFixed(4);
+      el.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+      el.style.filter = blur > 0.08 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    }
+
+    // Deterministic frame renderer for exact 60fps MP4 encoding AND real-time playback
+    window.renderAt = function renderAt(t) {
+      // 1. LOVE ALL. / SERVE ALL. enters from left (0.04s->0.68s), holds, glides right & dissolves (1.48s->2.16s)
+      applyKineticLine(els.en1, t, 0.04, 0.66, 1.48, 2.12);
+      applyKineticLine(els.en2, t, 0.13, 0.75, 1.56, 2.20);
+
+      // 2. 藤井 風 / ふじい かぜ glides in from left (1.76s->2.42s), holds, glides right out (3.20s->3.74s)
+      applyKineticLine(els.jp1, t, 1.76, 2.40, 3.20, 3.70);
+      applyKineticLine(els.jp2, t, 1.86, 2.50, 3.28, 3.78);
+
+      // 3. Horizontal hairline rule & 3-column footer grid entrance
+      const ruleP = easeOutExpo(norm(t, 0.15, 0.78));
+      els.rule.style.transform = `scaleX(${ruleP.toFixed(4)})`;
+
+      const leftP = easeOutExpo(norm(t, 0.24, 0.82));
+      els.colLeft.style.opacity = leftP.toFixed(4);
+      els.colLeft.style.transform = `translate3d(0, ${((1 - leftP) * 18).toFixed(2)}px, 0)`;
+
+      const midP = easeOutExpo(norm(t, 0.30, 0.88));
+      els.colMid.style.opacity = midP.toFixed(4);
+      els.colMid.style.transform = `translate3d(0, ${((1 - midP) * 18).toFixed(2)}px, 0)`;
+
+      const rightP = easeOutExpo(norm(t, 0.36, 0.94));
+      els.colRight.style.opacity = rightP.toFixed(4);
+      els.colRight.style.transform = `translate3d(0, ${((1 - rightP) * 18).toFixed(2)}px, 0)`;
+
+      // Subtle chapter highlight sweep across 01 -> 05 between 0.85s and 3.35s
+      const sweepIdx = t >= 0.85 && t <= 3.45 ? Math.floor(((t - 0.85) / 2.6) * 5) : -1;
+      els.chapters.forEach((li, idx) => {
+        const isLit = idx === sweepIdx;
+        li.style.opacity = isLit ? '1' : '0.78';
+        li.style.transform = isLit ? 'translate3d(8px, 0, 0)' : 'translate3d(0, 0, 0)';
+      });
+
+      // 4. Act 3: Cream Risograph Colophon Wipe-Up (3.42s -> 4.02s)
+      const wipeP = easeOutExpo(norm(t, 3.42, 4.04));
+      const outroY = (1 - wipeP) * 100;
+      els.sceneOutro.style.transform = `translate3d(0, ${outroY.toFixed(3)}%, 0)`;
+      // Subtle upward parallax push on the vermilion footer underneath
+      els.sceneFooter.style.transform = `translate3d(0, ${(-wipeP * 90).toFixed(2)}px, 0)`;
+      els.bottomPeek.style.opacity = (1 - clamp01(wipeP * 4)).toFixed(3);
+
+      // 5. Designed by ALIN Logo Animation Sequence (3.88s -> 5.40s)
+      // 5a. DESIGNED BY kicker
+      const kickP = easeOutExpo(norm(t, 3.86, 4.26));
+      els.alinKicker.style.opacity = kickP.toFixed(4);
+      els.alinKicker.style.letterSpacing = `${(0.42 - kickP * 0.14).toFixed(3)}em`;
+      els.alinKicker.style.transform = `translate3d(0, ${((1 - kickP) * 14).toFixed(2)}px, 0)`;
+
+      // 5b. Handwritten "Alın" feathered brush-stroke reveal (3.98s -> 4.54s)
+      const wordP = easeOutExpo(norm(t, 3.98, 4.56));
+      const maskPos = (1 - wordP) * 100;
+      els.alinWord.style.webkitMaskPosition = `${maskPos.toFixed(2)}% 0%`;
+      els.alinWord.style.maskPosition = `${maskPos.toFixed(2)}% 0%`;
+
+      // 5c. Cobalt 4-point star spring pop above 'ı' (4.36s -> 4.78s)
+      const starRaw = norm(t, 4.36, 4.78);
+      const starScale = starRaw <= 0 ? 0 : easeOutBack(starRaw);
+      const starRot = (1 - easeOutExpo(starRaw)) * -36;
+      els.alinStar.style.opacity = clamp01(starRaw * 3).toFixed(4);
+      els.alinStar.style.transform = `scale(${starScale.toFixed(4)}) rotate(${starRot.toFixed(2)}deg)`;
+
+      // 5d. Hand-drawn curved brush underline draws left -> right (4.46s -> 4.94s)
+      const underP = easeOutExpo(norm(t, 4.46, 4.94));
+      els.alinUnderline.style.strokeDashoffset = (145 * (1 - underP)).toFixed(2);
+
+      // 5e. Closing colophon divider + credit line (4.68s -> 5.14s)
+      const divP = easeOutExpo(norm(t, 4.66, 5.06));
+      els.outroDivider.style.transform = `scaleX(${divP.toFixed(4)})`;
+
+      const capP = easeOutExpo(norm(t, 4.76, 5.16));
+      els.outroCaption.style.opacity = capP.toFixed(4);
+      els.outroCaption.style.transform = `translate3d(0, ${((1 - capP) * 12).toFixed(2)}px, 0)`;
+    };
+
+    // Auto-play loop only when NOT in headless capture mode (?capture=1)
+    const isCapture = new URLSearchParams(window.location.search).get('capture') === '1';
+    const soundBtn = document.getElementById('soundBtn');
+    const promoAudio = document.getElementById('promoAudio');
+    if (isCapture && soundBtn) soundBtn.classList.add('is-hidden');
+
+    window.renderAt(0);
+    if (!isCapture) {
+      let startTs = null;
+      let audioSync = false;
+
+      if (soundBtn && promoAudio) {
+        soundBtn.addEventListener('click', () => {
+          promoAudio.currentTime = 0;
+          promoAudio.play().catch(() => {});
+          audioSync = true;
+          startTs = performance.now();
+          soundBtn.textContent = '♪ 正在播放 · 重播';
+        });
+        promoAudio.addEventListener('ended', () => {
+          audioSync = false;
+          soundBtn.textContent = '♪ 有声重播';
+        });
+      }
+
+      function loop(ts) {
+        if (audioSync && promoAudio && !promoAudio.paused) {
+          window.renderAt(Math.min(DURATION, promoAudio.currentTime));
+        } else {
+          if (startTs === null) startTs = ts;
+          const elapsed = ((ts - startTs) / 1000) % (DURATION + 0.6);
+          window.renderAt(Math.min(DURATION, elapsed));
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

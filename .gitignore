@@ -1,0 +1,5 @@
+# Ignore raw unoptimized source downloads & archives
+drive-download-*/
+*.zip
+.DS_Store
+Thumbs.db
